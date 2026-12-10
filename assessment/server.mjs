@@ -6,6 +6,7 @@ import {createReport,InputError} from './lib/report.mjs';
 const assets=new Map([
  ['/assessment/',['index.html','text/html; charset=utf-8']],
  ['/assessment/app.mjs',['app.mjs','text/javascript; charset=utf-8']],
+ ['/assessment/report-view.mjs',['report-view.mjs','text/javascript; charset=utf-8']],
  ['/assessment/schema.mjs',['schema.mjs','text/javascript; charset=utf-8']],
  ['/assessment/style.css',['style.css','text/css; charset=utf-8']],
  ['/assessment/cover.webp',['cover.webp','image/webp']]

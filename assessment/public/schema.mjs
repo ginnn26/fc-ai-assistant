@@ -1,5 +1,5 @@
 export const VERSION = 'fc-checkin-2026-10-v1';
-export const RULES = 'fc-reflection-0.1.0';
+export const RULES = 'fc-reflection-0.2.0';
 export const pair = (zh, en) => ({ zh, en });
 export const domains = [
   {id:'emotion', start:1, end:7, title:pair('情绪与心理感受','Emotions & thoughts'), subtitle:pair('留意最近心里发生的事。','Notice what has been on your mind.'), color:'#6f8a7c'},

@@ -1,3 +1,4 @@
+import {personalize} from './personal-reflection.mjs';
 import {VERSION,RULES,domains,questions,goals,phases,recentStates,aims,pair} from '../public/schema.mjs';
 export class InputError extends Error { constructor(message,field){super(message);this.field=field;} }
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -72,7 +73,7 @@ export function createReport(raw){
  const chest=data.answers.q10>1||data.answers.q23>1;
  // Chest symptoms require medical context, not a product recommendation.
  const recommendations=chest?[]:recKeys.map(k=>catalog[k]);
- return {...base,status:'complete',scores:scored.map(({mean,...s})=>s),highlighted,allEqual,allMinimum:highest===1,topItems,moreTopItems:Math.max(0,entries.length-topItems.length),goals:chosenGoals,plan,recommendations,chestFollowup:chest,preference:data.context.preference,
+ return personalize({...base,status:'complete',scores:scored.map(({mean,...s})=>s),highlighted,allEqual,allMinimum:highest===1,topItems,moreTopItems:Math.max(0,entries.length-topItems.length),goals:chosenGoals,plan,recommendations,chestFollowup:chest,preference:data.context.preference,
   context:{...data.context},
-  notice:pair('这是对你回答的整理，不是医学检查或诊断。各部分分数不能确定症状原因，也不能证明“能量不平衡”或神经系统受损。','This report organizes your answers; it is not a medical test or diagnosis. Scores cannot identify causes, establish an energy imbalance or show nervous-system damage.')};
+  notice:pair('这是对你回答的整理，不是医学检查或诊断。各部分分数不能确定症状原因，也不能证明“能量不平衡”或神经系统受损。','This report organizes your answers; it is not a medical test or diagnosis. Scores cannot identify causes, establish an energy imbalance or show nervous-system damage.')},data.answers);
 }
